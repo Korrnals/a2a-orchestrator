@@ -9,6 +9,14 @@ adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 - Per-tenant JSONL persistence: non-default tenants store messages in `~/.a2a/<tenant_id>-messages.jsonl` (default tenant keeps the shared path), so A2A messages survive an MCP server restart instead of being lost
 
+## [1.1.1] - 2026-12-08
+
+### Fixed
+- `scripts/install.sh`: the MCP record goes to the supported user-level contour — `~/.copilot/mcp-config.json` (`{"mcpServers": {...}}`; VS Code 1.107 marks the legacy user-level `~/.config/Code/User/mcp.json` partially supported / unsupported). The file is created when absent, foreign servers are merged, the entry shape is unchanged (`type: stdio`, command, args). vscode-box fallback kept in the original spirit: when the local contour file is absent and the vscode-box home has `.copilot`, the record lands there (where VS Code actually reads it); the new `-d` guard also stops the old fallback from creating the hardcoded distrobox path on foreign machines. The legacy `mcp.json` is neither read nor migrated — existing records stay untouched (migration is a separate machine task)
+- `scripts/install.sh`: skip-if-plugin-carrier — a VS Code agent-plugin carrier (`~/.vscode/agent-plugins/*/*/plugins/a2a-orchestrator/` with at least one version subdirectory, checked in both the local and the vscode-box home) ships its own MCP wiring, so the user-level record is skipped with `[i] MCP-носитель уже несётся плагином (<owner>/<repo>) — user-запись пропущена`
+- `scripts/uninstall.sh`: removes the record from the Copilot contour (local + vscode-box homes) and still cleans the legacy user-level `mcp.json`; also fixed the pre-existing key mismatch — the grep looked for `"a2a-cli"` while the written key is `"a2a-orchestrator"`, so the removal branch could never fire
+- README (EN + RU): launcher name corrected to `~/.local/bin/a2a-cli` (matches `install.sh` and the `a2a-cli` console script), MCP contour lines updated, version badge 0.9.0 → 1.1.1, stale tests badge 241 → 278 (verified: `pytest -q`, 278 passed)
+
 ## [1.0.0] - 2026-06-24
 
 ### Changed
