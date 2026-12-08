@@ -77,19 +77,42 @@ if [[ "$MCP_SETUP" == "ask" ]]; then
 fi
 
 if [[ "$MCP_SETUP" == "yes" ]]; then
-  MCP_FILE="$HOME/.config/Code/User/mcp.json"
-  [[ ! -f "$MCP_FILE" ]] && MCP_FILE="/var/home/abyss/.distrobox/vscode-box/home/.config/Code/User/mcp.json"
-  PBIN="$NO_VENV" && PBIN=$(which python3); $NO_VENV || PBIN="$VENV_PATH/bin/python3"
-  python3 -c "
+  # Supported user-level MCP contour: VS Code 1.107 marks the legacy
+  # ~/.config/Code/User/mcp.json partially supported / unsupported — the
+  # supported contour is the GitHub Copilot MCP config ({"mcpServers": ...}).
+  MCP_FILE="$HOME/.copilot/mcp-config.json"
+  # vscode-box fallback (as before): when the local contour file is absent
+  # and the vscode-box home has a .copilot, the record lands there — that is
+  # where VS Code actually reads it on this machine. A2A_VBOX_HOME overrides
+  # the hardcoded default (sandboxed testing / non-standard layouts).
+  VBOX_HOME="${A2A_VBOX_HOME:-/var/home/abyss/.distrobox/vscode-box/home}"
+  [[ ! -f "$MCP_FILE" && -d "$VBOX_HOME/.copilot" ]] && \
+    MCP_FILE="$VBOX_HOME/.copilot/mcp-config.json"
+  # Skip-if-plugin-carrier: a VS Code agent-plugin carrier ships its own MCP
+  # wiring — a user-level record would be a duplicate. Live carrier = the
+  # plugin dir holding at least one version subdirectory (any owner/repo).
+  CARRIER=""
+  shopt -s nullglob
+  for d in "$HOME"/.vscode/agent-plugins/*/*/plugins/a2a-orchestrator/*/ \
+           "$VBOX_HOME"/.vscode/agent-plugins/*/*/plugins/a2a-orchestrator/*/; do
+    [[ -d "$d" ]] && CARRIER="${d#*/agent-plugins/}" && CARRIER="${CARRIER%%/plugins/*}" && break
+  done
+  shopt -u nullglob
+  if [[ -n "$CARRIER" ]]; then
+    echo "[i] MCP-носитель уже несётся плагином (${CARRIER}) — user-запись пропущена"
+  else
+    PBIN="$NO_VENV" && PBIN=$(which python3); $NO_VENV || PBIN="$VENV_PATH/bin/python3"
+    python3 -c "
 import json, os
 p = '$MCP_FILE'
 os.makedirs(os.path.dirname(p), exist_ok=True)
-if not os.path.exists(p): open(p,'w').write('{\"servers\":{}}')
+if not os.path.exists(p): open(p,'w').write('{\"mcpServers\":{}}')
 d = json.load(open(p))
-d.setdefault('servers',{})['a2a-orchestrator'] = {'type':'stdio','command':'$PBIN','args':['-m','a2a_orchestrator']}
+d.setdefault('mcpServers',{})['a2a-orchestrator'] = {'type':'stdio','command':'$PBIN','args':['-m','a2a_orchestrator']}
 json.dump(d, open(p,'w'), indent=2); open(p,'a').write('\n')
 print(f'Added a2a-cli to {p}')
 "
+  fi
 fi
 
 echo ""

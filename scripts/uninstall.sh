@@ -19,18 +19,25 @@ if [[ -f "$LOCAL_BIN/a2a-cli" ]]; then
   echo "Removed launcher: $LOCAL_BIN/a2a-cli"
 fi
 
-# Remove from mcp.json
-MCP_FILE="$HOME/.config/Code/User/mcp.json"
-[[ ! -f "$MCP_FILE" ]] && MCP_FILE="/var/home/abyss/.distrobox/vscode-box/home/.config/Code/User/mcp.json"
-if [[ -f "$MCP_FILE" ]] && grep -q '"a2a-cli"' "$MCP_FILE"; then
-  python3 -c "
+# Remove from user MCP configs: the supported Copilot contour first
+# (local home + vscode-box home), then the legacy VS Code user-level
+# mcp.json (records written by installers <= 1.1.0). A2A_VBOX_HOME
+# overrides the hardcoded vscode-box default (sandboxed testing).
+VBOX_HOME="${A2A_VBOX_HOME:-/var/home/abyss/.distrobox/vscode-box/home}"
+for MCP_FILE in "$HOME/.copilot/mcp-config.json" \
+                "$VBOX_HOME/.copilot/mcp-config.json" \
+                "$HOME/.config/Code/User/mcp.json"; do
+  if [[ -f "$MCP_FILE" ]] && grep -q '"a2a-orchestrator"' "$MCP_FILE"; then
+    python3 -c "
 import json
 p = '$MCP_FILE'
 d = json.load(open(p))
-d.get('servers', {}).pop('a2a-orchestrator', None)
+root = 'mcpServers' if 'mcpServers' in d else 'servers'
+d.get(root, {}).pop('a2a-orchestrator', None)
 json.dump(d, open(p,'w'), indent=2); open(p,'a').write('\n')
 print(f'Removed a2a-cli from {p}')
 "
-fi
+  fi
+done
 
 echo "✅ a2a-cli uninstalled!"
