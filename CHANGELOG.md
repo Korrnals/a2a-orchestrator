@@ -7,6 +7,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Fixed
+- fix(build): remove duplicate schemas force-include (blocked wheel builds)
 - Per-tenant JSONL persistence: non-default tenants store messages in `~/.a2a/<tenant_id>-messages.jsonl` (default tenant keeps the shared path), so A2A messages survive an MCP server restart instead of being lost
 
 ## [1.1.1] - 2026-12-08
