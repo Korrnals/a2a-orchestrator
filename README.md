@@ -13,8 +13,8 @@
 <p align="center">
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11+-blue.svg" alt="Python"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.9.0-blue.svg" alt="Version"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/tests-241%20passing-brightgreen.svg" alt="Tests"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.1-blue.svg" alt="Version"></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/tests-278%20passing-brightgreen.svg" alt="Tests"></a>
   <a href="https://docs.astral.sh/ruff/"><img src="https://img.shields.io/badge/code%20style-ruff-000000.svg" alt="Code style: ruff"></a>
 </p>
 
@@ -59,7 +59,8 @@ verification, destructive-action consent).
 ## Quick start
 
 **One-liner install** (creates a venv, installs from GitHub, optionally
-registers in VS Code `mcp.json`):
+registers in the supported Copilot MCP contour
+`~/.copilot/mcp-config.json`):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Korrnals/a2a-orchestrator/main/scripts/install.sh | bash
@@ -71,7 +72,8 @@ curl -fsSL https://raw.githubusercontent.com/Korrnals/a2a-orchestrator/main/scri
 git clone https://github.com/Korrnals/a2a-orchestrator.git
 cd a2a-cli
 pip install -e .
-# Add to VS Code mcp.json — see docs/en/getting-started.md
+# Add to the Copilot MCP contour (~/.copilot/mcp-config.json)
+# — see docs/en/getting-started.md
 python3 -m a2a_orchestrator
 ```
 
@@ -96,8 +98,8 @@ The install script:
 
 - Creates a venv at `~/.a2a-orchestrator/venv`
 - Installs the package from GitHub
-- Creates a launcher in `~/.local/bin/a2a-orchestrator`
-- Optionally registers in VS Code `mcp.json`
+- Creates a launcher in `~/.local/bin/a2a-cli`
+- Optionally registers in `~/.copilot/mcp-config.json` (skipped when a VS Code agent-plugin carrier already ships the server)
 
 </details>
 
@@ -107,7 +109,8 @@ The install script:
 curl -fsSL https://raw.githubusercontent.com/Korrnals/a2a-orchestrator/main/scripts/uninstall.sh | bash
 ```
 
-Removes the venv, the launcher, and the `mcp.json` entry.
+Removes the venv, the launcher, and the MCP entries (`~/.copilot/mcp-config.json`
+contour + the legacy user-level `mcp.json`).
 
 ## Documentation
 

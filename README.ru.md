@@ -13,8 +13,8 @@
 <p align="center">
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11+-blue.svg" alt="Python"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Лицензия: MIT"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.9.0-blue.svg" alt="Версия"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/tests-241%20passing-brightgreen.svg" alt="Тесты"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.1-blue.svg" alt="Версия"></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/tests-278%20passing-brightgreen.svg" alt="Тесты"></a>
   <a href="https://docs.astral.sh/ruff/"><img src="https://img.shields.io/badge/code%20style-ruff-000000.svg" alt="Стиль кода: ruff"></a>
 </p>
 
@@ -55,12 +55,13 @@
 | **Мультитенантность** | Изоляция по тенантам, `TenantManager` |
 | **Внешние агенты** | Регистрация challenge-response через Ed25519 |
 | **Поиск** | TF-скоринг с fallback Mnemos→JSONL |
-| **241 тест** | Unit + e2e, все проходят |
+| **278 тестов** | Unit + e2e, все проходят |
 
 ## Быстрый старт
 
 **Установка в одну команду** (создаёт venv, устанавливает из GitHub,
-опционально регистрирует в VS Code `mcp.json`):
+опционально регистрирует в поддерживаемом Copilot-контуре
+`~/.copilot/mcp-config.json`):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Korrnals/a2a-orchestrator/main/scripts/install.sh | bash
@@ -72,7 +73,8 @@ curl -fsSL https://raw.githubusercontent.com/Korrnals/a2a-orchestrator/main/scri
 git clone https://github.com/Korrnals/a2a-orchestrator.git
 cd a2a-cli
 pip install -e .
-# Добавьте в VS Code mcp.json — см. docs/ru/getting-started.md
+# Добавьте в Copilot-контур ~/.copilot/mcp-config.json
+# — см. docs/ru/getting-started.md
 python3 -m a2a_orchestrator
 ```
 
@@ -97,8 +99,8 @@ curl -fsSL https://raw.githubusercontent.com/Korrnals/a2a-orchestrator/main/scri
 
 - Создаёт venv в `~/.a2a-orchestrator/venv`
 - Устанавливает пакет из GitHub
-- Создаёт лаунчер в `~/.local/bin/a2a-orchestrator`
-- Опционально регистрирует в VS Code `mcp.json`
+- Создаёт лаунчер в `~/.local/bin/a2a-cli`
+- Опционально регистрирует в `~/.copilot/mcp-config.json` (пропускается, если сервер уже несёт плагинный носитель VS Code)
 
 </details>
 
@@ -108,7 +110,8 @@ curl -fsSL https://raw.githubusercontent.com/Korrnals/a2a-orchestrator/main/scri
 curl -fsSL https://raw.githubusercontent.com/Korrnals/a2a-orchestrator/main/scripts/uninstall.sh | bash
 ```
 
-Удаляет venv, лаунчер и запись в `mcp.json`.
+Удаляет venv, лаунчер и MCP-записи (контур `~/.copilot/mcp-config.json`
+и легаси-`mcp.json` пользовательского уровня).
 
 ## Документация
 
