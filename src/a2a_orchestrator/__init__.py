@@ -28,7 +28,7 @@ Module layout:
   retry/backoff.
 * :mod:`a2a_orchestrator.metrics` — Thread-safe counters for
   observability.
-* :mod:`a2a_orchestrator.server` — FastMCP entry point and MCP tools.
+* :mod:`a2a_orchestrator.server` — MCPServer entry point and MCP tools.
 * :mod:`a2a_orchestrator.cli` — CLI wrapper (send/list/status/agents/
   serve).
 
