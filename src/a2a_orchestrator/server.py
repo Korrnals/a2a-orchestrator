@@ -1,4 +1,4 @@
-"""FastMCP server entry point and MCP tools.
+"""MCPServer entry point and MCP tools.
 
 This module wires together every component into MCP tools:
 
@@ -37,10 +37,12 @@ import json
 import logging
 import os
 import threading
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _pkg_version
 from typing import Any
 from uuid import uuid4
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from . import A2A_SCHEMA_VERSION
 from .config import CARDS_DIR
@@ -165,7 +167,22 @@ def _resolve_registration_service(tenant_id: str) -> RegistrationService:
 # MCP server + tools
 # --------------------------------------------------------------------------- #
 
-mcp = FastMCP("a2a-orchestrator")
+def _package_version() -> str:
+    """Return the installed package version for ``serverInfo``.
+
+    Read from distribution metadata so the version MCP clients see always
+    matches the installed package (the 1.x ``FastMCP`` reported the SDK's
+    own version; mcp 2.x reports an empty string for unversioned servers
+    — both are stale/wrong for operators). Falls back honestly on a cold
+    clone where no distribution metadata exists.
+    """
+    try:
+        return _pkg_version("a2a-orchestrator")
+    except PackageNotFoundError:
+        return "0.0.0+unknown"
+
+
+mcp = MCPServer("a2a-orchestrator", version=_package_version())
 
 
 def _build_message(

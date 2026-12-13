@@ -45,7 +45,7 @@ flowchart LR
 
 | Module | Role |
 | --- | --- |
-| `server.py` | FastMCP entry point, 11 MCP tools, persistence wiring |
+| `server.py` | MCPServer entry point, 11 MCP tools, persistence wiring |
 | `routing.py` | R1–R4 gates + R6 signature check (pure functions, no I/O) |
 | `destructive.py` | R5 consent provider |
 | `registry.py` | Agent Card loader + whitelist forward index |
