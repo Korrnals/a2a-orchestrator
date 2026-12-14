@@ -6,6 +6,27 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-14
+
+### Changed
+- Migrated the MCP layer from mcp SDK 1.x to 2.x: dependency pin
+  `mcp>=1.0,<2` → `mcp>=2.0,<3`; the server now runs on the 2.x
+  `MCPServer` high-level API (`mcp.server.mcpserver`) — the 1.x
+  `FastMCP` module (`mcp.server.fastmcp`) was removed in 2.x, which
+  broke the server at import time on 2.x environments. Behavior is
+  preserved: 11 tools, sync tool handlers, stdio transport, error
+  semantics unchanged.
+- `serverInfo.version` now tracks the installed package metadata
+  (1.x `FastMCP` reported the SDK's own version; 2.x reports an empty
+  string for unversioned servers) with an honest cold-clone fallback.
+
+### Added
+- `tests/test_mcp_compat.py` — SDK drift guard (8 tests): installed SDK
+  resolves to major 2, `mcp.server.fastmcp` stays gone, `MCPServer`
+  import path alive, clean module import, all 11 tools registered,
+  `call_tool` returns `CallToolResult`, serverInfo name/version track
+  the package (port of the jira-tempo-mcp 0.9.0 compat-guard pattern).
+
 ### Fixed
 - fix(build): remove duplicate schemas force-include (blocked wheel builds)
 - Per-tenant JSONL persistence: non-default tenants store messages in `~/.a2a/<tenant_id>-messages.jsonl` (default tenant keeps the shared path), so A2A messages survive an MCP server restart instead of being lost
